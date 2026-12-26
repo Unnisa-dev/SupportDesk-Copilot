@@ -1,0 +1,47 @@
+@import 'tailwindcss';
+
+@layer base {
+  body {
+    @apply m-0 bg-[#f5f7f7] text-[#263739] antialiased;
+    font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  }
+
+  button:enabled {
+    @apply cursor-pointer;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-teal-700;
+  }
+}
+
+@layer components {
+  .nav-link {
+    @apply flex items-center gap-2 rounded-lg px-2.5 py-2.5 text-left text-sm font-medium md:gap-3 md:px-3;
+  }
+
+  .card {
+    @apply rounded-2xl border border-[#dce5e6] bg-white;
+    box-shadow: 0 2px 7px #132c3010;
+  }
+
+  .panel-title {
+    @apply flex min-h-14 items-center gap-2.5 border-b border-[#e2e8ea] px-5 py-3 text-[#304e51];
+  }
+
+  .panel-title h2 {
+    @apply font-semibold text-[#203539];
+  }
+
+  .primary-btn {
+    @apply inline-flex min-h-9 items-center justify-center gap-2 rounded-lg bg-[#176357] px-3.5 py-2 text-sm font-semibold text-white hover:bg-[#114c44] disabled:opacity-50;
+  }
+
+  .secondary-btn {
+    @apply inline-flex min-h-9 items-center justify-center gap-2 rounded-lg border border-[#d5e0df] bg-white px-3.5 py-2 text-sm font-semibold text-[#315252] hover:bg-[#f0f7f4] disabled:opacity-50;
+  }
+
+  .text-field {
+    @apply block w-full resize-y rounded-xl border border-[#d5dedf] bg-[#f9fbfa] px-3.5 py-3 text-sm leading-relaxed text-slate-800 placeholder:text-slate-500;
+  }
+}
