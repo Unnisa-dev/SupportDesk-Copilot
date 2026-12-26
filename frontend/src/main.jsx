@@ -42,7 +42,7 @@ function Sources({ sources }) {
                 <FileText size={17} className="shrink-0 text-teal-700" />
                 <span>
                   <span className="block text-sm font-semibold">{source.title}</span>
-                  <span className="block text-xs text-slate-600">{source.section}</span>
+                  <span className="block text-xs text-slate-600">{source.section}{source.methods?.length ? ' · ' + source.methods.join(' + ') : ''}</span>
                 </span>
                 <ChevronDown size={17} className="ml-auto shrink-0 text-slate-500 group-open:rotate-180" />
               </summary>

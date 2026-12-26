@@ -93,7 +93,7 @@ def initialize(path: Path):
                 store_document(db, title, body)
 
 
-def retrieve(db, ticket: str):
+def keyword_search(db, ticket: str):
     terms = dict.fromkeys(
         word for word in re.findall(r"[^\W_]+", ticket.lower())
         if len(word) > 2 and word not in STOPWORDS

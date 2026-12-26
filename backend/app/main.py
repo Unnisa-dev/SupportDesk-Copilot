@@ -6,11 +6,14 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from .ai import ProviderError, generate
-from .library import connect, initialize, retrieve, sections, store_document
+from .library import connect, initialize, sections, store_document
+
+from .retrieval import SemanticSearchUnavailable, select_search
 
 ROOT = Path(__file__).resolve().parents[2]
 MAX_UPLOAD = 250_000
@@ -43,6 +46,7 @@ def read_document(file: UploadFile):
 
 
 def create_app(db_path: Path | None = None, provider=generate, serve_frontend: bool = True):
+    retrieve = select_search(os.getenv("RETRIEVAL_MODE", "keyword"))
     path = db_path or Path(os.getenv("DATABASE_PATH", ROOT / "data/supportdesk.sqlite3"))
 
     @asynccontextmanager
@@ -51,6 +55,10 @@ def create_app(db_path: Path | None = None, provider=generate, serve_frontend: b
         yield
 
     app = FastAPI(title="SupportDesk Copilot", lifespan=lifespan)
+
+    @app.exception_handler(SemanticSearchUnavailable)
+    async def unavailable(_request, error):
+        return JSONResponse({"detail": str(error)}, status_code=503)
 
     @app.get("/api/health")
     def health():
